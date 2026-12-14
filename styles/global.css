@@ -739,7 +739,7 @@ body.has-flower-cursor input, body.has-flower-cursor textarea, body.has-flower-c
 }
 
 .detail-photo__frame { position: relative; }
-.detail-photo__frame img[data-main-product-photo] { cursor: zoom-in; transform: none; transform-origin: center; transition: transform .12s ease-out; will-change: transform; }
+.detail-photo__frame img[data-main-product-photo] { cursor: zoom-in; transform: none; transform-origin: center; transition: transform .08s linear; will-change: transform; }
 .product-zoom-trigger {
   position: absolute; left: 10px; bottom: 10px; z-index: 2; display: inline-flex; min-height: 44px;
   align-items: center; justify-content: center; gap: 7px; border: 1px solid rgba(32,57,46,.28); border-radius: 999px;
