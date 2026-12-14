@@ -453,24 +453,20 @@ h1, h2 { font-family: var(--serif); font-weight: 500; }
   will-change: left, top;
 }
 .flower-cursor.is-visible { opacity: 1; }
-.flower-cursor__art { display: block; width: 28px; height: 32px; overflow: visible; filter: drop-shadow(0 1px 1px rgba(12,27,17,.9)) drop-shadow(0 0 3px rgba(255,220,119,.92)); }
-.flower-cursor__glow { fill: url(#bud-light); transform-box: fill-box; transform-origin: center; animation: bud-glow 1.4s ease-in-out infinite; }
-.flower-cursor__ray { stroke: #ffc33f; stroke-width: 1.45; stroke-linecap: round; stroke-dasharray: 2 1.6; animation: bud-ray 1s ease-in-out infinite alternate; filter: drop-shadow(0 0 1.5px #fff3bd) drop-shadow(0 0 1px #352410); }
-.flower-cursor__scent-outline { stroke: #263e2a; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2 2; animation: fragrance-rise 1.65s ease-in-out infinite; }
-.flower-cursor__scent-line { stroke: #dcf5a1; stroke-width: 1.15; stroke-linecap: round; stroke-dasharray: 2 1.5; animation: fragrance-rise 1.65s ease-in-out infinite; filter: drop-shadow(0 0 1px #fff1bf); }
+.flower-cursor__art { display: block; width: 28px; height: 32px; overflow: visible; filter: drop-shadow(0 1px 1px rgba(12,27,17,.9)) drop-shadow(0 0 2px rgba(224,246,187,.78)); }
+.flower-cursor__scent-outline { stroke: #1f3d29; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2.5 2; animation: fragrance-rise 1.8s ease-in-out infinite; }
+.flower-cursor__scent-line { stroke: #eefbbf; stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: 2.5 1.8; animation: fragrance-rise 1.8s ease-in-out infinite; }
 .flower-cursor__scent-line--second { animation-delay: .9s; }
-.flower-cursor__flower { transform-box: fill-box; transform-origin: center; animation: bud-sway 3.4s ease-in-out infinite; }
-.flower-cursor__stem-outline { fill: none; stroke: #fff4c5; stroke-width: 3; stroke-linecap: round; }
-.flower-cursor__stem { fill: none; stroke: #235032; stroke-width: 1.8; stroke-linecap: round; }
-.flower-cursor__leaf-outline { fill: none; stroke: #fff4c5; stroke-width: 2.6; stroke-linejoin: round; }
-.flower-cursor__leaf { fill: url(#bud-leaf); stroke: #275034; stroke-width: .85; }
-.flower-cursor__bud-outline { fill: none; stroke: #fff6cf; stroke-width: 2.5; stroke-linejoin: round; }
-.flower-cursor__bud { fill: url(#bud-petal); stroke: #522b22; stroke-width: 1.15; stroke-linejoin: round; }
-.flower-cursor__sepal { fill: none; stroke: #26472c; stroke-width: 1.2; stroke-linecap: round; }
-@keyframes bud-glow { 0%, 100% { opacity: .76; transform: scale(.88); } 50% { opacity: 1; transform: scale(1.12); } }
-@keyframes bud-ray { 0% { opacity: .58; stroke-dashoffset: 2; } 100% { opacity: 1; stroke-dashoffset: -2; } }
-@keyframes fragrance-rise { 0% { opacity: .58; transform: translateY(2px); } 45% { opacity: 1; } 100% { opacity: .5; transform: translateY(-3px); } }
-@keyframes bud-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.flower-cursor__sprout { transform-box: fill-box; transform-origin: 50% 100%; animation: sprout-sway 3.8s ease-in-out infinite; }
+.flower-cursor__seed-outline { fill: none; stroke: #f5f5dc; stroke-width: 2.8; stroke-linejoin: round; }
+.flower-cursor__seed { fill: #806d48; stroke: #263d28; stroke-width: 1; stroke-linejoin: round; }
+.flower-cursor__stem-outline { fill: none; stroke: #f4f6df; stroke-width: 3; stroke-linecap: round; }
+.flower-cursor__stem { fill: none; stroke: url(#sprout-stem); stroke-width: 1.8; stroke-linecap: round; }
+.flower-cursor__leaf-outline { fill: none; stroke: #f4f6df; stroke-width: 2.8; stroke-linejoin: round; }
+.flower-cursor__leaf { fill: url(#sprout-leaf); stroke: #21432d; stroke-width: 1; stroke-linejoin: round; }
+.flower-cursor__vein { fill: none; stroke: #e7f5b9; stroke-width: .8; stroke-linecap: round; }
+@keyframes fragrance-rise { 0% { opacity: .32; transform: translateY(2px); } 45% { opacity: .96; } 100% { opacity: .38; transform: translateY(-3px); } }
+@keyframes sprout-sway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1.2deg); } }
 body.has-flower-cursor, body.has-flower-cursor a, body.has-flower-cursor button { cursor: none; }
 body.has-flower-cursor img[data-main-product-photo] { cursor: none; }
 body.has-flower-cursor input, body.has-flower-cursor textarea, body.has-flower-cursor [contenteditable="true"] { cursor: text; }
@@ -784,4 +780,79 @@ dialog.photo-viewer[open] {
   .photo-viewer__stage { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 5px; min-height: min(54svh, 440px); }
   .photo-viewer__stage img { height: min(54svh, 440px); }
   .photo-viewer__step { width: 38px; height: 38px; }
+}
+
+/* Clean in-page navigation and contextual nursery enquiries. */
+.skip-link { appearance: none; border: 0; cursor: pointer; font: 700 14px/1.4 var(--sans); }
+#main { scroll-margin-top: calc(var(--header-height) + 12px); }
+.collection, .plant-group { scroll-margin-top: calc(var(--header-height) + 14px); }
+.light-finder__choice { appearance: none; width: 100%; font: inherit; text-align: left; cursor: pointer; }
+.group-jumps a { min-width: 120px; justify-content: flex-start; gap: 8px; border-radius: 3px; transition: background-color .16s ease, border-color .16s ease, transform .16s ease; }
+.group-jumps a:hover { transform: translateY(-1px); }
+.group-jumps .icon { width: 23px; height: 23px; color: var(--sage); stroke-width: 1.9; }
+.group-jumps a:hover .icon { transform: none; }
+.footer-contact { min-height: 48px; border: 1px solid var(--sage); border-radius: 3px; padding: 8px 14px; background: var(--sage-light); color: var(--ink); transition: background-color .18s ease, color .18s ease, transform .18s ease; }
+.footer-contact .icon { width: 21px; height: 21px; color: var(--ink); }
+.footer-contact:hover { background: var(--sage); color: var(--white); transform: translateY(-1px); }
+.footer-contact:hover .icon { color: currentColor; }
+.site-footer__base { justify-content: flex-start; }
+.contact-page { grid-template-areas: none; align-items: start; }
+.contact-intro { grid-area: auto; }
+.contact-channel { display: flex; align-items: center; gap: 10px; margin-top: var(--space-6); color: var(--ink-soft); font-size: var(--text-sm); }
+.contact-channel .icon { width: 23px; height: 23px; color: #16744a; }
+.contact-widget { min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: clamp(16px, 2.5vw, 28px); background: var(--paper-light); box-shadow: 0 14px 36px rgba(26,44,34,.08); }
+.enquiry-form { display: grid; gap: 18px; }
+.contact-topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.contact-topic { display: grid; min-height: 94px; justify-items: start; align-content: start; gap: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 13px; background: var(--white); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.4; text-align: left; cursor: pointer; transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.contact-topic .icon { width: 23px; height: 23px; color: var(--sage); stroke-width: 1.9; }
+.contact-topic:hover { border-color: var(--sage); transform: translateY(-1px); }
+.contact-topic.is-selected { border-color: var(--ink); background: var(--ink); color: var(--white); box-shadow: 0 4px 12px rgba(26,44,34,.12); }
+.contact-topic.is-selected .icon { color: #c8dc9a; }
+.enquiry-fields { display: grid; gap: 15px; }
+.enquiry-field { display: grid; gap: 6px; color: var(--ink); font-size: 13px; font-weight: 700; }
+.enquiry-field input, .enquiry-field select, .enquiry-field textarea { width: 100%; min-width: 0; border: 1px solid #aeb7a7; border-radius: 3px; padding: 11px 12px; background: var(--white); color: var(--ink); font-size: 15px; font-weight: 400; line-height: 1.5; }
+.enquiry-field textarea { min-height: 86px; resize: vertical; }
+.enquiry-field input::placeholder, .enquiry-field textarea::placeholder { color: #647367; opacity: 1; }
+.enquiry-media { min-width: 0; margin: 0; border: 1px solid var(--line-soft); border-radius: 4px; padding: 12px; }
+.enquiry-media legend { padding: 0 5px; color: var(--ink); font-size: 13px; font-weight: 700; }
+.media-picker { position: relative; display: inline-flex; min-height: 46px; align-items: center; gap: 9px; overflow: hidden; border: 1px solid var(--sage); border-radius: 3px; padding: 8px 13px; background: var(--sage-light); color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer; }
+.media-picker .icon { width: 20px; height: 20px; }
+.media-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.media-picker:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.enquiry-hint { margin: 8px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.55; }
+.media-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(95px, 1fr)); gap: 9px; margin-top: 12px; }
+.media-preview__item { min-width: 0; margin: 0; }
+.media-preview__item img, .media-preview__item video { display: block; width: 100%; height: 76px; border-radius: 3px; background: var(--paper-deep); object-fit: cover; }
+.media-preview__item figcaption { overflow: hidden; margin-top: 4px; color: var(--ink-soft); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.media-preview__file-mark { display: grid; height: 76px; place-items: center; border-radius: 3px; background: var(--paper-deep); color: var(--sage); font-size: 26px; }
+.enquiry-submit { width: 100%; min-height: 52px; justify-content: center; gap: 10px; }
+.enquiry-submit .icon, .whatsapp-fallback .icon { width: 20px; height: 20px; }
+.enquiry-status { min-height: 0; margin: -9px 0 0; color: var(--ink-soft); font-size: 12px; }
+.whatsapp-fallback { justify-self: start; min-height: 44px; gap: 8px; padding: 9px 13px; font-size: 13px; }
+.product-enquiry { margin-top: 13px; border-top: 1px solid var(--line); }
+.product-enquiry__summary { display: flex; min-height: 50px; align-items: center; gap: 9px; padding: 9px 0; color: var(--ink); font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
+.product-enquiry__summary::-webkit-details-marker { display: none; }
+.product-enquiry__summary::after { content: "+"; margin-left: auto; color: var(--clay-dark); font-size: 23px; font-weight: 400; line-height: 1; }
+.product-enquiry[open] .product-enquiry__summary::after { content: "−"; }
+.product-enquiry__summary .icon { width: 21px; height: 21px; color: var(--sage); }
+.product-enquiry__body { padding: 0 0 16px; }
+.product-enquiry__body > p { margin: 0 0 12px; color: var(--ink-soft); font-size: 13px; }
+.enquiry-form--product { gap: 13px; }
+.enquiry-form--product .enquiry-media { padding: 9px; }
+.enquiry-form--product .enquiry-hint { font-size: 11px; }
+.enquiry-form--product .enquiry-submit { min-height: 48px; }
+
+@media (max-width: 760px) {
+  .contact-page { grid-template-columns: 1fr; grid-template-areas: none; gap: 22px; }
+  .contact-intro { grid-area: auto; }
+}
+@media (max-width: 480px) {
+  .contact-page { gap: 18px; padding-top: 30px; padding-bottom: 50px; }
+  .contact-widget { padding: 13px; }
+  .contact-topics { gap: 6px; }
+  .contact-topic { min-height: 88px; gap: 8px; padding: 9px 7px; font-size: 11px; }
+  .contact-topic .icon { width: 21px; height: 21px; }
+  .enquiry-field { font-size: 12px; }
+  .enquiry-field input, .enquiry-field select, .enquiry-field textarea { font-size: 16px; }
+  .enquiry-media { padding: 10px; }
 }
