@@ -1029,3 +1029,47 @@ dialog.photo-viewer[open] {
   .light-finder__choice { flex-basis: 86vw; }
   .plant-card__tags li { font-size: 8px; }
 }
+
+/* Keep the first mobile viewport useful: the story introduces the shop without hiding it. */
+@media (max-width: 760px) {
+  .hero {
+    min-height: clamp(520px, 68svh, 650px);
+    height: auto;
+    padding-top: 20px;
+    padding-bottom: 18px;
+  }
+  .hero__copy { padding-top: 12px; }
+  .hero h1 { max-width: 16ch; font-size: clamp(35px, 9.7vw, 50px); }
+  .hero__intro { max-width: 34ch; }
+  .hero__actions { max-width: 330px; }
+
+  .plant-card__tags { align-items: center; gap: 5px; }
+  .plant-card__tags li {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+    min-height: 22px;
+    align-items: center;
+    border: 1px solid rgba(81,99,76,.3);
+    border-radius: 999px;
+    padding: 3px 8px 3px 17px;
+    background: rgba(217,223,208,.72);
+    color: var(--ink);
+    font-size: 9px;
+    line-height: 1.2;
+  }
+  .plant-card__tags li::before {
+    position: absolute;
+    left: 7px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--sage);
+    content: "";
+  }
+}
+
+@media (max-width: 380px) {
+  .hero { min-height: 520px; }
+  .plant-card__tags li { padding-right: 6px; padding-left: 15px; font-size: 8px; }
+}
