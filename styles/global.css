@@ -961,3 +961,71 @@ dialog.photo-viewer[open] {
 @media (max-width: 760px) {
   .group-jumps a { min-width: 0; }
 }
+
+/* Second-pass phone composition: let the scene breathe and keep discovery compact. */
+@media (max-width: 760px) {
+  .hero {
+    background: transparent;
+    isolation: isolate;
+  }
+  .hero::before {
+    background: linear-gradient(180deg, rgba(16,31,22,.02) 14%, rgba(16,31,22,.08) 42%, rgba(16,31,22,.78) 100%);
+  }
+  .hero__copy {
+    width: min(100%, 540px);
+    margin: 0 auto 4px;
+    border: 0;
+    border-radius: 0;
+    padding: 18px 0 4px;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    color: var(--white);
+  }
+  .hero__copy h1, .hero__copy .eyebrow, .hero__copy .hero__intro, .hero__copy .hero__romanized { color: var(--white); text-shadow: 0 2px 18px rgba(10,24,15,.48); }
+  .hero__copy .eyebrow__line { background: #e6b39c; }
+  .hero__intro, .hero__romanized { opacity: .94; }
+  .hero__actions { max-width: 360px; }
+  .hero__motion-control { border-color: rgba(255,255,255,.7); background: rgba(255,253,247,.9); color: var(--ink); }
+
+  .light-finder { overflow: hidden; }
+  .light-finder__choices {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    margin-right: calc(var(--side) * -1);
+    padding: 2px var(--side) 13px 0;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .light-finder__choices::-webkit-scrollbar { display: none; }
+  .light-finder__choice {
+    flex: 0 0 min(82vw, 310px);
+    scroll-snap-align: start;
+    min-height: 205px;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .light-finder__choice-title { font-size: 22px; }
+  .light-finder__note { margin-top: 9px; }
+
+  .plant-grid { align-items: stretch; }
+  .plant-card { display: flex; min-width: 0; flex-direction: column; height: 100%; }
+  .plant-card__body { display: flex; flex: 1; min-width: 0; flex-direction: column; }
+  .plant-card h3 { min-height: 2.7em; overflow: hidden; }
+  .plant-card__tags { display: flex; flex-wrap: nowrap; min-height: 22px; overflow: hidden; gap: 4px; }
+  .plant-card__tags li { overflow: hidden; max-width: 100%; padding: 2px 5px; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+  .plant-card__more { margin-top: auto; }
+
+  .care-teaser { margin-top: 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 0; }
+  .care-teaser h2 { max-width: 15ch; }
+  .care-teaser__action { min-height: 48px; border-radius: 8px; }
+  .site-footer { padding-bottom: 10px; }
+  .site-footer__inner { gap: 14px; }
+  .site-footer .footer-contact { min-height: 48px; border-radius: 8px; }
+}
+
+@media (max-width: 380px) {
+  .light-finder__choice { flex-basis: 86vw; }
+  .plant-card__tags li { font-size: 8px; }
+}
